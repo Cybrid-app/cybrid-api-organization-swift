@@ -33,7 +33,7 @@ open class SubscriptionsAPI {
 
     /**
      Create Subscription
-     - POST /api/subscriptions/
+     - POST /api/subscriptions
      - Creates a Subscription.  ## Subscription creation  Subscriptions can be created for webhook endpoints.  ## State  | State | Description | |-------|-------------| | storing | The Platform is storing the subscription details in our private store | | completed | The Platform has created the subscription | | failed | The Platform was not able to successfully create the subscription |  Required scope: **subscriptions:execute**
      - BASIC:
        - type: http
@@ -45,7 +45,7 @@ open class SubscriptionsAPI {
      - returns: RequestBuilder<SubscriptionOrganizationModel> 
      */
     open class func createSubscriptionWithRequestBuilder(postSubscriptionOrganizationModel: PostSubscriptionOrganizationModel) -> RequestBuilder<SubscriptionOrganizationModel> {
-        let localVariablePath = "/api/subscriptions/"
+        let localVariablePath = "/api/subscriptions"
         let localVariableURLString = CybridApiOrganizationSwiftAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: postSubscriptionOrganizationModel)
 

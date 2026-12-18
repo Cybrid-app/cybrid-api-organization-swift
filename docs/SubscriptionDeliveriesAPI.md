@@ -4,14 +4,14 @@ All URIs are relative to *https://organization.sandbox.cybrid.app*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSubscriptionDelivery**](SubscriptionDeliveriesAPI.md#createsubscriptiondelivery) | **POST** /api/subscription_deliveries/ | Create SubscriptionDelivery
+[**createSubscriptionDelivery**](SubscriptionDeliveriesAPI.md#createsubscriptiondelivery) | **POST** /api/subscription_deliveries | Create SubscriptionDelivery
 [**getSubscriptionDelivery**](SubscriptionDeliveriesAPI.md#getsubscriptiondelivery) | **GET** /api/subscription_deliveries/{subscription_delivery_guid} | Get Subscription Delivery 
 [**listSubscriptionDeliveries**](SubscriptionDeliveriesAPI.md#listsubscriptiondeliveries) | **GET** /api/subscription_deliveries | Get subscription deliveries list
 
 
 # **createSubscriptionDelivery**
 ```swift
-    open class func createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel, completion: @escaping (_ data: SubscriptionDeliveryOrganizationModel?, _ error: Error?) -> Void)
+    open class func createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel, idempotencyKey: String? = nil, completion: @escaping (_ data: SubscriptionDeliveryOrganizationModel?, _ error: Error?) -> Void)
 ```
 
 Create SubscriptionDelivery
@@ -24,9 +24,10 @@ Creates a SubscriptionDelivery.  ## Subscription Delivery  Create a Subscription
 import CybridApiOrganizationSwift
 
 let postSubscriptionDeliveryOrganizationModel = PostSubscriptionDelivery(subscriptionEventGuid: "subscriptionEventGuid_example", subscriptionGuid: "subscriptionGuid_example") // PostSubscriptionDeliveryOrganizationModel | 
+let idempotencyKey = "idempotencyKey_example" // String | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
 // Create SubscriptionDelivery
-SubscriptionDeliveriesAPI.createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: postSubscriptionDeliveryOrganizationModel) { (response, error) in
+SubscriptionDeliveriesAPI.createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: postSubscriptionDeliveryOrganizationModel, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -43,6 +44,7 @@ SubscriptionDeliveriesAPI.createSubscriptionDelivery(postSubscriptionDeliveryOrg
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **postSubscriptionDeliveryOrganizationModel** | [**PostSubscriptionDeliveryOrganizationModel**](PostSubscriptionDeliveryOrganizationModel.md) |  | 
+ **idempotencyKey** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] 
 
 ### Return type
 

@@ -16,12 +16,13 @@ open class SubscriptionDeliveriesAPI {
      Create SubscriptionDelivery
      
      - parameter postSubscriptionDeliveryOrganizationModel: (body)  
+     - parameter idempotencyKey: (header) A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the result
      */
     @discardableResult
-    open class func createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel, apiResponseQueue: DispatchQueue = CybridApiOrganizationSwiftAPI.apiResponseQueue, completion: @escaping ((_ result: Swift.Result<SubscriptionDeliveryOrganizationModel, ErrorResponse>) -> Void)) -> RequestTask {
-        return createSubscriptionDeliveryWithRequestBuilder(postSubscriptionDeliveryOrganizationModel: postSubscriptionDeliveryOrganizationModel).execute(apiResponseQueue) { result in
+    open class func createSubscriptionDelivery(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel, idempotencyKey: String? = nil, apiResponseQueue: DispatchQueue = CybridApiOrganizationSwiftAPI.apiResponseQueue, completion: @escaping ((_ result: Swift.Result<SubscriptionDeliveryOrganizationModel, ErrorResponse>) -> Void)) -> RequestTask {
+        return createSubscriptionDeliveryWithRequestBuilder(postSubscriptionDeliveryOrganizationModel: postSubscriptionDeliveryOrganizationModel, idempotencyKey: idempotencyKey).execute(apiResponseQueue) { result in
             switch result {
             case let .success(response):
                 completion(.success(response.body))
@@ -33,7 +34,7 @@ open class SubscriptionDeliveriesAPI {
 
     /**
      Create SubscriptionDelivery
-     - POST /api/subscription_deliveries/
+     - POST /api/subscription_deliveries
      - Creates a SubscriptionDelivery.  ## Subscription Delivery  Create a SubscriptionDelivery to retry the delivery of a SubscriptionEvent to a Subscription.  ## State  | State | Description | |-------|-------------| | storing | The Platform is storing the SubscriptionDelivery details in our private store | | completed | The Platform has successfully delivered the SubscriptionEvent to specified Subscription | | failing | The Platform is failing to deliver the SubscriptionDelivery,  a new attempt will be made (see `next_attempt_at`) | | failed | The Platform has failed to deliver the SubscriptionDelivery, no more attempts will be made |  Required scope: **subscription_events:execute**
      - BASIC:
        - type: http
@@ -41,18 +42,20 @@ open class SubscriptionDeliveriesAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
+     - responseHeaders: [Idempotency-Replayed(IdempotencyReplayedOrganizationModel)]
      - parameter postSubscriptionDeliveryOrganizationModel: (body)  
+     - parameter idempotencyKey: (header) A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
      - returns: RequestBuilder<SubscriptionDeliveryOrganizationModel> 
      */
-    open class func createSubscriptionDeliveryWithRequestBuilder(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel) -> RequestBuilder<SubscriptionDeliveryOrganizationModel> {
-        let localVariablePath = "/api/subscription_deliveries/"
+    open class func createSubscriptionDeliveryWithRequestBuilder(postSubscriptionDeliveryOrganizationModel: PostSubscriptionDeliveryOrganizationModel, idempotencyKey: String? = nil) -> RequestBuilder<SubscriptionDeliveryOrganizationModel> {
+        let localVariablePath = "/api/subscription_deliveries"
         let localVariableURLString = CybridApiOrganizationSwiftAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: postSubscriptionDeliveryOrganizationModel)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: Any?] = [
-            :
+            "Idempotency-Key": idempotencyKey?.encodeToJSON(),
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
